@@ -8,36 +8,112 @@
  */
 
 const DEFAULT_PIXEL_ID = "3090216584507410";
+
+export function getDomainDefaultPixelId() {
+  if (typeof window === "undefined") return DEFAULT_PIXEL_ID;
+  try {
+    const host = window.location.hostname || "";
+    if (host.includes("skbazar") || host.includes("top.")) {
+      return "636343178898356";
+    }
+  } catch {
+    // fallback
+  }
+  return DEFAULT_PIXEL_ID;
+}
 const COOKIE_MAX_AGE_90D = 90 * 24 * 60 * 60;
 
 const BD_LOCATIONS = [
-  { keywords: ["chittagong", "chattogram", "চট্টগ্রাম"], city: "chattogram", zip: "4000" },
-  { keywords: ["sylhet", "সিলেট"], city: "sylhet", zip: "3100" },
-  { keywords: ["rajshahi", "রাজশাহী"], city: "rajshahi", zip: "6000" },
-  { keywords: ["khulna", "খুলনা"], city: "khulna", zip: "9000" },
-  { keywords: ["barisal", "barishal", "বরিশাল"], city: "barisal", zip: "8200" },
-  { keywords: ["rangpur", "রংপুর"], city: "rangpur", zip: "5400" },
-  { keywords: ["mymensingh", "ময়মনসিংহ", "ময়মনসিংহ"], city: "mymensingh", zip: "2200" },
+  // Dhaka Division Districts & Key Metro Areas
+  { keywords: ["mirpur", "মিরপুর"], city: "dhaka", zip: "1216" },
+  { keywords: ["uttara", "উত্তরা"], city: "dhaka", zip: "1230" },
+  { keywords: ["dhanmondi", "ধানমন্ডি"], city: "dhaka", zip: "1209" },
+  { keywords: ["gulshan", "গুলশান", "banani", "বনানী", "badda", "বাড্ডা"], city: "dhaka", zip: "1212" },
+  { keywords: ["mohammadpur", "মোহাম্মদপুর"], city: "dhaka", zip: "1207" },
+  { keywords: ["motijheel", "মতিঝিল", "paltan", "পল্টন"], city: "dhaka", zip: "1000" },
+  { keywords: ["jatrabari", "যাত্রাবাড়ী", "যাত্রাবাড়ি"], city: "dhaka", zip: "1204" },
+  { keywords: ["khilgaon", "খিলগাঁও", "rampura", "রামপুরা"], city: "dhaka", zip: "1219" },
+  { keywords: ["bashundhara", "বসুন্ধরা"], city: "dhaka", zip: "1229" },
+  { keywords: ["savar", "সাভার", "ashulia", "আশুলিয়া", "আশুলিয়া"], city: "savar", zip: "1340" },
+  { keywords: ["keraniganj", "কেরানীগঞ্জ", "কেরানিগঞ্জ"], city: "keraniganj", zip: "1310" },
+  { keywords: ["dhaka", "ঢাকা"], city: "dhaka", zip: "1200" },
   { keywords: ["gazipur", "গাজীপুর", "tongi", "টঙ্গী"], city: "gazipur", zip: "1700" },
   { keywords: ["narayanganj", "নারায়ণগঞ্জ", "নারায়ণগঞ্জ"], city: "narayanganj", zip: "1400" },
-  { keywords: ["cumilla", "comilla", "কুমিল্লা"], city: "cumilla", zip: "3500" },
-  { keywords: ["bogura", "bogra", "বগুড়া", "বগুড়া"], city: "bogura", zip: "5800" },
-  { keywords: ["jessore", "jashore", "যশোর"], city: "jessore", zip: "7400" },
-  { keywords: ["cox", "কক্সবাজার"], city: "coxs bazar", zip: "4700" },
-  { keywords: ["savar", "সাভার", "ashulia", "আশুলিয়া", "আশুলিয়া"], city: "savar", zip: "1340" },
   { keywords: ["tangail", "টাঙ্গাইল"], city: "tangail", zip: "1900" },
   { keywords: ["narsingdi", "নরসিংদী"], city: "narsingdi", zip: "1600" },
-  { keywords: ["brahmanbaria", "ব্রাহ্মণবাড়িয়া", "ব্রাহ্মণবাড়িয়া"], city: "brahmanbaria", zip: "3400" },
-  { keywords: ["feni", "ফেনী"], city: "feni", zip: "3900" },
-  { keywords: ["noakhali", "নোয়াখালী", "নোয়াখালী"], city: "noakhali", zip: "3800" },
-  { keywords: ["pabna", "পাবনা"], city: "pabna", zip: "6600" },
-  { keywords: ["dinajpur", "দিনাজপুর"], city: "dinajpur", zip: "5200" },
-  { keywords: ["kushtia", "কুষ্টিয়া", "কুষ্টিয়া"], city: "kushtia", zip: "7000" },
   { keywords: ["faridpur", "ফরিদপুর"], city: "faridpur", zip: "7800" },
-  { keywords: ["sirajganj", "সিরাজগঞ্জ"], city: "sirajganj", zip: "6700" },
+  { keywords: ["kishoreganj", "কিশোরগঞ্জ"], city: "kishoreganj", zip: "2300" },
+  { keywords: ["manikganj", "মানিকগঞ্জ"], city: "manikganj", zip: "1800" },
+  { keywords: ["munshiganj", "মুন্সীগঞ্জ", "মুন্সিগঞ্জ"], city: "munshiganj", zip: "1500" },
+  { keywords: ["rajbari", "রাজবাড়ী", "রাজবাড়ি"], city: "rajbari", zip: "7700" },
+  { keywords: ["madaripur", "মাদারীপুর"], city: "madaripur", zip: "7900" },
+  { keywords: ["gopalganj", "গোপালগঞ্জ"], city: "gopalganj", zip: "8100" },
+  { keywords: ["shariatpur", "শরীয়তপুর", "শরীয়তপুর"], city: "shariatpur", zip: "8000" },
+
+  // Chattogram Division
+  { keywords: ["chittagong", "chattogram", "চট্টগ্রাম"], city: "chattogram", zip: "4000" },
+  { keywords: ["cox", "কক্সবাজার"], city: "coxs bazar", zip: "4700" },
+  { keywords: ["cumilla", "comilla", "কুমিল্লা"], city: "cumilla", zip: "3500" },
+  { keywords: ["feni", "ফেনী"], city: "feni", zip: "3900" },
+  { keywords: ["brahmanbaria", "ব্রাহ্মণবাড়িয়া", "ব্রাহ্মণবাড়িয়া"], city: "brahmanbaria", zip: "3400" },
+  { keywords: ["noakhali", "নোয়াখালী", "নোয়াখালী"], city: "noakhali", zip: "3800" },
   { keywords: ["chandpur", "চাঁদপুর"], city: "chandpur", zip: "3600" },
+  { keywords: ["lakshmipur", "লক্ষ্মীপুর"], city: "lakshmipur", zip: "3700" },
+  { keywords: ["rangamati", "রাঙ্গামাটি"], city: "rangamati", zip: "4500" },
+  { keywords: ["bandarban", "বান্দরবান"], city: "bandarban", zip: "4600" },
+  { keywords: ["khagrachhari", "খাগড়াছড়ি", "খাগড়াছড়ি"], city: "khagrachhari", zip: "4400" },
+
+  // Rajshahi Division
+  { keywords: ["rajshahi", "রাজশাহী"], city: "rajshahi", zip: "6000" },
+  { keywords: ["bogura", "bogra", "বগুড়া", "বগুড়া"], city: "bogura", zip: "5800" },
+  { keywords: ["pabna", "পাবনা"], city: "pabna", zip: "6600" },
+  { keywords: ["sirajganj", "সিরাজগঞ্জ"], city: "sirajganj", zip: "6700" },
+  { keywords: ["naogaon", "নওগাঁ"], city: "naogaon", zip: "6500" },
+  { keywords: ["natore", "নাটোর"], city: "natore", zip: "6400" },
+  { keywords: ["chapainawabganj", "চাঁপাইনবাবগঞ্জ"], city: "chapainawabganj", zip: "6300" },
+  { keywords: ["joypurhat", "জয়পুরহাট", "জয়পুরহাট"], city: "joypurhat", zip: "5900" },
+
+  // Khulna Division
+  { keywords: ["khulna", "খুলনা"], city: "khulna", zip: "9000" },
+  { keywords: ["jessore", "jashore", "যশোর"], city: "jessore", zip: "7400" },
+  { keywords: ["kushtia", "কুষ্টিয়া", "কুষ্টিয়া"], city: "kushtia", zip: "7000" },
+  { keywords: ["jhenaidah", "ঝিনাইদহ"], city: "jhenaidah", zip: "7300" },
+  { keywords: ["satkhira", "সাতক্ষীরা"], city: "satkhira", zip: "9400" },
+  { keywords: ["bagerhat", "বাগেরহাট"], city: "bagerhat", zip: "9300" },
+  { keywords: ["chuadanga", "চুয়াডাঙ্গা", "চুয়াডাঙ্গা"], city: "chuadanga", zip: "7200" },
+  { keywords: ["magura", "মাগুরা"], city: "magura", zip: "7600" },
+  { keywords: ["meherpur", "মেহেরপুর"], city: "meherpur", zip: "7100" },
+  { keywords: ["narail", "নড়াইল", "নড়াইল"], city: "narail", zip: "7500" },
+
+  // Barishal Division
+  { keywords: ["barisal", "barishal", "বরিশাল"], city: "barisal", zip: "8200" },
+  { keywords: ["patuakhali", "পটুয়াখালী", "পটুয়াখালী"], city: "patuakhali", zip: "8600" },
+  { keywords: ["bhola", "ভোলা"], city: "bhola", zip: "8300" },
+  { keywords: ["pirojpur", "পিরোজপুর"], city: "pirojpur", zip: "8500" },
+  { keywords: ["barguna", "বরগুনা"], city: "barguna", zip: "8700" },
+  { keywords: ["jhalokati", "ঝালকাঠি"], city: "jhalokati", zip: "8400" },
+
+  // Sylhet Division
+  { keywords: ["sylhet", "সিলেট"], city: "sylhet", zip: "3100" },
+  { keywords: ["moulvibazar", "মৌলভীবাজার"], city: "moulvibazar", zip: "3200" },
+  { keywords: ["habiganj", "হবিগঞ্জ"], city: "habiganj", zip: "3300" },
+  { keywords: ["sunamganj", "সুনামগঞ্জ"], city: "sunamganj", zip: "3000" },
+
+  // Rangpur Division
+  { keywords: ["rangpur", "রংপুর"], city: "rangpur", zip: "5400" },
+  { keywords: ["dinajpur", "দিনাজপুর"], city: "dinajpur", zip: "5200" },
+  { keywords: ["kurigram", "কুড়িগ্রাম", "কুড়িগ্রাম"], city: "kurigram", zip: "5600" },
+  { keywords: ["gaibandha", "গাইবান্ধা"], city: "gaibandha", zip: "5700" },
+  { keywords: ["nilphamari", "নীলফামারী"], city: "nilphamari", zip: "5300" },
+  { keywords: ["lalmonirhat", "লালমনিরহাট"], city: "lalmonirhat", zip: "5500" },
+  { keywords: ["thakurgaon", "ঠাকুরগাঁও"], city: "thakurgaon", zip: "5100" },
+  { keywords: ["panchagarh", "পঞ্চগড়", "পঞ্চগড়"], city: "panchagarh", zip: "5000" },
+
+  // Mymensingh Division
+  { keywords: ["mymensingh", "ময়মনসিংহ", "ময়মনসিংহ"], city: "mymensingh", zip: "2200" },
   { keywords: ["jamalpur", "জামালপুর"], city: "jamalpur", zip: "2000" },
-  { keywords: ["dhaka", "ঢাকা", "mirpur", "মিরপুর", "uttara", "উত্তরা", "dhanmondi", "ধানমন্ডি", "gulshan", "গুলশান", "banani", "বনানী", "mohammadpur", "মোহাম্মদপুর", "badda", "বাড্ডা", "motijheel", "মতিঝিল"], city: "dhaka", zip: "1200" },
+  { keywords: ["netrokona", "নেত্রকোণা", "নেত্রকোনা"], city: "netrokona", zip: "2400" },
+  { keywords: ["sherpur", "শেরপুর"], city: "sherpur", zip: "2100" },
 ];
 
 function resolveLocation(address) {
@@ -251,7 +327,7 @@ function getActiveTestEventCode(userParams = {}) {
 
 function dispatchToBrowserPixel(eventName, customData, eventId, userParams) {
   if (typeof window !== "undefined" && window.__metaPixelDisabled) return;
-  const pixelId = (typeof window !== "undefined" && window.__metaPixelId) || DEFAULT_PIXEL_ID;
+  const pixelId = (typeof window !== "undefined" && window.__metaPixelId) || getDomainDefaultPixelId();
   const am = buildBrowserAdvancedMatching(userParams);
   const amSignature = `${pixelId}:${JSON.stringify(am)}`;
 
@@ -300,7 +376,7 @@ export async function trackMetaEvent(eventName, customData = {}, userParams = {}
   const resolvedEmail = userParams.email || savedProfile.email || "";
   const resolvedAddress = userParams.address || savedProfile.address || "";
 
-  const pixelId = (typeof window !== "undefined" && window.__metaPixelId) || DEFAULT_PIXEL_ID;
+  const pixelId = (typeof window !== "undefined" && window.__metaPixelId) || getDomainDefaultPixelId();
   const activeCapiAccessToken = (typeof window !== "undefined" && window.__metaCapiAccessToken) || "";
 
   const finalUserParams = {
