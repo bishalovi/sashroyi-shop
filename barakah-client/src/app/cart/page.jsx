@@ -33,14 +33,20 @@ export default function CartPage() {
     const lastTracked = sessionStorage.getItem("barakah_view_cart_signature");
     if (lastTracked === cartSignature) return;
 
+    const getVariationAwareId = (item) =>
+      item.selectedVariationId
+        ? `${item._id || item.productId}_${item.selectedVariationId}`
+        : String(item._id || item.productId || "");
+
     pushToDataLayer({
       event: "view_cart",
       ecommerce: {
         currency: "BDT",
         value: Number(totalPrice || 0),
         items: cartItems.map((item) => ({
-          item_id: item._id || item.productId || "",
+          item_id: getVariationAwareId(item),
           item_name: item.name || "",
+          item_variant: item.variationTitle || "Default",
           price: Number(item.price || 0),
           quantity: Number(item.quantity || 1),
         })),
@@ -50,10 +56,9 @@ export default function CartPage() {
     // Rich Meta Custom Event: ViewCart (Browser Pixel + Server CAPI)
     trackMetaEvent("ViewCart", {
       content_type: "product",
-      content_ids: cartItems.map((item) => String(item._id || item.productId || "")).filter(Boolean),
+      content_ids: cartItems.map((item) => getVariationAwareId(item)).filter(Boolean),
       contents: cartItems.map((item) => ({
-        id: String(item._id || item.productId || ""),
-        name: item.name || "",
+        id: getVariationAwareId(item),
         quantity: Number(item.quantity || 1),
         item_price: Number(item.price || 0),
       })),

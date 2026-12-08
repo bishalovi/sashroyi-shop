@@ -8,7 +8,7 @@ export default function ViewItemTracker({ product }) {
   useEffect(() => {
     if (!product?._id) return;
 
-    const isVariable = product.productType === "variable" && Array.isArray(product.variations) && product.variations.length > 0;
+    const isVariable = Array.isArray(product.variations) && product.variations.length > 0;
     const defaultVar = isVariable ? (product.variations.find((v) => v.isDefault) || product.variations[0]) : null;
 
     const initialPrice = defaultVar ? Number(defaultVar.price || 0) : Number(product.price || 0);
