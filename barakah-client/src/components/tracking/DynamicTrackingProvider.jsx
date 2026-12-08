@@ -52,7 +52,7 @@ export default function DynamicTrackingProvider() {
       if (!initializedRef.current) {
         initializedRef.current = true;
         trackMetaEvent("PageView", {
-          page_path: pathname,
+          page_path: window.location.pathname,
           page_title: typeof document !== "undefined" ? document.title : "",
         });
       }
@@ -126,7 +126,7 @@ export default function DynamicTrackingProvider() {
             if (!initializedRef.current) {
               initializedRef.current = true;
               trackMetaEvent("PageView", {
-                page_path: pathname,
+                page_path: window.location.pathname,
                 page_title: typeof document !== "undefined" ? document.title : "",
               });
             }
@@ -214,7 +214,7 @@ export default function DynamicTrackingProvider() {
       clearTimeout(timer);
       clearTimeout(safetyTimer);
     };
-  }, [baseUrl, pathname]);
+  }, [baseUrl]);
 
   // Track PageView on route navigation (Browser + Server CAPI)
   useEffect(() => {

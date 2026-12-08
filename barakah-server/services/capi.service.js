@@ -225,7 +225,7 @@ async function sendMetaCapiPurchase({ order, metaConfig, clientIp, userAgent }) 
     };
 
     const payload = { data: [eventData] };
-    const activeTestCode = (order.testEventCode || testEventCode || "").trim();
+    const activeTestCode = (order.testEventCode || metaConfig?.testEventCode || "").trim();
     if (activeTestCode !== "") {
       payload.test_event_code = activeTestCode;
     }
@@ -308,7 +308,7 @@ async function sendMetaCapiGenericEvent({ eventName, eventId, eventSourceUrl, cu
     };
 
     const payload = { data: [eventData] };
-    const activeTestCode = (userParams.testEventCode || testEventCode || "").trim();
+    const activeTestCode = (userParams.testEventCode || metaConfig?.testEventCode || "").trim();
     if (activeTestCode !== "") {
       payload.test_event_code = activeTestCode;
     }
